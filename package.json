@@ -1,0 +1,19 @@
+{
+  "name": "poker-chips",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/app.js --outfile docs/app.js --minify --target browser && cp src/index.html src/style.css docs/",
+    "test": "bun test",
+    "test:e2e": "node test/e2e.mjs",
+    "test:race": "bun build test/xrace.page.mjs --outfile test/.xrace.js --target browser && node test/xrace.mjs",
+    "test:joins": "bun build test/xrace.page.mjs --outfile test/.xrace.js --target browser && node test/join.mjs"
+  },
+  "dependencies": {
+    "@instantdb/core": "^1.0.67",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
